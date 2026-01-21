@@ -29,32 +29,7 @@ body::before {
 	pointer-events: none;
 }
 
-/* Header - Weather & City */
-#weather {
-	position: absolute;
-	top: 2rem;
-	right: 2rem;
-	text-align: right;
-	font-size: 0.875rem;
-	letter-spacing: 0.5px;
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-	z-index: 10;
-}
 
-#weather-icon img {
-	width: 40px;
-	height: 40px;
-	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-}
-
-#city {
-	font-size: 0.75rem;
-	opacity: 0.8;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-}
 
 /* Center Content */
 main {
@@ -68,20 +43,7 @@ main {
 	text-align: center;
 }
 
-#clock {
-	font-size: clamp(4rem, 12vw, 8rem);
-	font-weight: 200;
-	letter-spacing: -0.02em;
-	margin-bottom: 1rem;
-	text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
 
-#greeting {
-	font-size: clamp(1.5rem, 4vw, 2.5rem);
-	font-weight: 300;
-	margin-bottom: 3rem;
-	opacity: 0.95;
-}
 
 /* Forms */
 form {
@@ -196,141 +158,3 @@ input[type='submit']:hover {
 	opacity: 1;
 }
 
-/* Quote - Bottom */
-#quote {
-	position: absolute;
-	bottom: 2rem;
-	left: 2rem;
-	right: 2rem;
-	max-width: 600px;
-	font-size: 0.875rem;
-	line-height: 1.6;
-	opacity: 0.9;
-	z-index: 10;
-}
-
-#quote span:first-child {
-	display: block;
-	font-style: italic;
-	margin-bottom: 0.5rem;
-}
-
-#quote span:last-child {
-	display: block;
-	font-size: 0.75rem;
-	opacity: 0.7;
-	text-transform: uppercase;
-	letter-spacing: 1px;
-}
-
-#quote span:last-child::before {
-	content: '— ';
-}
-
-@media (max-width: 768px) {
-	#weather {
-		top: 1rem;
-		right: 1rem;
-	}
-
-	#quote {
-		bottom: 1rem;
-		left: 1rem;
-		right: 1rem;
-	}
-
-	#clock {
-		font-size: clamp(3rem, 15vw, 6rem);
-	}
-}
-
-/* Top Left Gmail / Nmail / Apps */
-#top-links {
-	position: absolute;
-	top: 2rem;
-	left: 2rem;
-	display: flex;
-	align-items: center;
-	gap: 1.5rem;
-	z-index: 20;
-	font-size: 0.875rem;
-	backdrop-filter: blur(4px);
-}
-
-#top-links a {
-	color: rgba(255, 255, 255, 0.9);
-	text-decoration: none;
-	font-weight: 300;
-	transition: opacity 0.2s;
-	letter-spacing: 0.3px;
-}
-
-#top-links a:hover {
-	opacity: 0.7;
-}
-
-/* 3×3 Apps Button */
-#apps-btn {
-	width: 26px;
-	height: 26px;
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	grid-template-rows: repeat(3, 1fr);
-	gap: 2px;
-	background: rgba(255, 255, 255, 0.15);
-	border: 1px solid rgba(255, 255, 255, 0.2);
-	border-radius: 4px;
-	padding: 4px;
-	cursor: pointer;
-	backdrop-filter: blur(10px);
-	transition: background 0.2s;
-}
-
-#apps-btn:hover {
-	background: rgba(255, 255, 255, 0.25);
-}
-
-#apps-btn .dot {
-	width: 4px;
-	height: 4px;
-	background: rgba(255, 255, 255, 0.9);
-	border-radius: 50%;
-}
-
-/* App Grid Dropdown (Google-style) */
-#app-grid {
-	position: absolute;
-	top: 4.5rem;
-	left: 2rem;
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	gap: 0.75rem;
-	padding: 1rem;
-	background: rgba(0, 0, 0, 0.25);
-	backdrop-filter: blur(12px);
-	border-radius: 8px;
-	border: 1px solid rgba(255, 255, 255, 0.15);
-	width: 170px;
-	z-index: 50;
-	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-}
-
-#app-grid a {
-	color: rgba(255, 255, 255, 0.9);
-	text-decoration: none;
-	font-size: 0.85rem;
-	font-weight: 300;
-	padding: 0.5rem 0.25rem;
-	border-radius: 4px;
-	transition: background 0.2s, opacity 0.2s;
-}
-
-#app-grid a:hover {
-	background: rgba(255, 255, 255, 0.12);
-	opacity: 0.85;
-}
-
-.hidden,
-#app-grid.hidden {
-	display: none;
-}
