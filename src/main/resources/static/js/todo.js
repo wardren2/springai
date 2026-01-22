@@ -17,19 +17,25 @@ function saveTodos() {
 }
 
 
+// event.composedPath()
+// : 이벤트가 실제로 거쳐온 DOM 경로를 배열로 보여주는 메서드
+// 이벤트는 아래 → 위로 전파됨 (버블링)
+// event.target : 실제로 클릭된 요소 (button)
+// event.target.parentElement → 그 부모 요소
+
 function deleteTodo(event) {
   console.log(event.composedPath());   // [button, li, ul#todo-list, body, html, document, Window]  // (하위요소)button -> li -> ...-> (상위 요소)
   const li = event.target.parentElement;  // button의 부모 : li
   console.log(typeof li.id);  // string 이므로 변환해야함
 
-  li.classList.add('strike');
+  li.classList.add('strike'); // 순서 1. 취소선
 
   setTimeout(() => {
-    li.classList.add('completed');
+    li.classList.add('completed'); // 순서 2. 서서히 사라짐
     setTimeout(() => {
       toDos = toDos.filter((toDo) => toDo.id !== parseInt(li.id));
       li.remove();
-      saveTodos();
+      saveTodos(); // 순서 3. DOM에서 li 삭제, localStorage 업데이트
     }, 300);
   }, 300);
 }
