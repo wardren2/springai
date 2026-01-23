@@ -47,7 +47,34 @@ public class AiService {
         String answer = assistantMessage.getText();
 
         return answer;
-
-
     }
+
+    public String generateTodoReaction(String todo) {
+
+        // 시스템 메시지 생성
+        SystemMessage systemMessage = SystemMessage.builder()
+                .text("사용자의 할 일에 대해 격려하거나 조언하는 짧은 반응을 한국어로 해주세요.")
+                .build();
+        // 사용자 메시지 생성
+        UserMessage userMessage = UserMessage.builder()
+                .text("할 일 : " + todo)
+                .build();
+
+        // ChatOptions 없이 Prompt 생성 - application.properties 설정 사용
+
+
+        // 메시지 리스트
+        List<Message> messages = List.of(systemMessage, userMessage);
+
+        // 프롬프트 생성
+        Prompt prompt = new Prompt(messages);
+
+        // LLM에게 요청하고 응답받기
+        ChatResponse chatResponse = chatModel.call(prompt);
+        AssistantMessage assistantMessage = chatResponse.getResult().getOutput();
+        String answer = assistantMessage.getText();
+
+        return answer;
+    }
+
 }

@@ -5,6 +5,7 @@ const TODOS_KEY = "todos";
 let toDos = [];
 // localStorage에는 array를 저장할 수 없고, 오직 텍스트만 저장할 수 있다.
 
+// Todo 배열을 localStorage에 저장
 function saveTodos() {
   localStorage.setItem(TODOS_KEY, JSON.stringify(toDos));  // stringify: 변수 등을 문자열로 바꿈
   /**
@@ -58,9 +59,9 @@ function paintTodo(newTodo) {
   toDoList.appendChild(li);                      // <ul> 요소에 <li> 추가
 }
 
-function handleTodoSubmit(event) {
+async function handleTodoSubmit(event) { //await을 쓰게되므로 asaync로 고침
   event.preventDefault(); // submmit의 기본 동작인 새로고침 방지
-  const newTodo = todoInput.value;    // todo 입력내용을 변수에 옮기고
+  const newTodo = todoInput.value.trim();    // todo 입력내용을 변수에 옮기고
   todoInput.value = "";               // todo 입력란을 비우기
 
   const newTodoObj = {
@@ -68,10 +69,36 @@ function handleTodoSubmit(event) {
     id: Date.now()
   };
 
+  // AI 호출
+  const reaction = await springai.generateTodoReaction(newTodo);
+  console.log("AI reaction:", reaction);
+
   toDos.push(newTodoObj);                     // 입력된 내용을 배열에 저장
   paintTodo(newTodoObj);               // 입력된 내용을 화면에 그려주는 함수 호출
   saveTodos();                     // 로컬스토리지에 저장하는 함수 호출
+
+  // 받은 결과를 chatPanel에 출력
+  springai.addSystemMessage(reaction, 'chatPanel');
+
+
 }
+
+// 응답만 chatPanel에 출력
+springai.addSystemMessage = function(message, chatPanelId){
+    const html = `
+        <div class="d-flex justify-content-start m-2 text-muted">
+          <table>
+            <tr>
+              <td><img src="/image/assistant.png" width="30"/></td>
+              <td><em>${message}</em></td>
+            </tr>
+          </table>
+        </div>
+    `;
+    document.getElementById(chatPanelId).innerHTML += html;
+    springai.scrollToHeight(chatPanelId);
+}
+
 
 toDoForm.addEventListener("submit", handleTodoSubmit);
 
