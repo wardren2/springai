@@ -59,8 +59,8 @@ function paintTodo(newTodo) {
   toDoList.appendChild(li);                      // <ul> 요소에 <li> 추가
 }
 
-async function handleTodoSubmit(event) { //await을 쓰게되므로 asaync로 고침
-  event.preventDefault(); // submmit의 기본 동작인 새로고침 방지
+async function handleTodoSubmit(event) { //await을 쓰게되므로 async로 고침
+  event.preventDefault(); // submit의 기본 동작인 새로고침 방지
   const newTodo = todoInput.value.trim();    // todo 입력내용을 변수에 옮기고
   todoInput.value = "";               // todo 입력란을 비우기
 

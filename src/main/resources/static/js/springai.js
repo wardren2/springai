@@ -7,6 +7,12 @@ const chatInput = chatForm.querySelector("#chat-form input");
 
 // 전역 객체에 함수 저장
 window.springai = window.springai || {};
+/**
+springai 객체가 전역(window)에 등록됨
+springai로 묶어서 'springai(채팅/LLM) 관련 기능' 이라는 의미가 명확해지게 함
+이 함수들이 어디 소속인지 맥락이 보이게 함
+다른 JS 파일에서 같은 이름 함수가 있으면 덮어써짐을 방지
+*/
 
 // ============================================================================
 // 1. 채팅 히스토리 관리
@@ -31,7 +37,7 @@ function addToHistory(question, answer){
 window.addEventListener('DOMContentLoaded', () => {
     chatHistory.forEach(chat => {
         springai.addUserQuestion(chat.question, 'chatPanel'); // 지금 이미 완성된 텍스트(question)을 바로 그림
-        const answerId = springai.addAnswerPlaceHolder('chatPanel'); // 아직 내용이 없고 나중에 텍스트(answer)을 채울 것임
+        const answerId = springai.addAnswerPlaceHolder('chatPanel'); // 답변 자리 먼저 생성. 아직 내용이 없고 나중에 텍스트(answer)을 채울 것임
         document.getElementById(answerId).textContent = chat.answer; // 응답(answer)을 화면에 출력
     })
 })
@@ -61,7 +67,7 @@ function handleChatSubmit(event) {
     if(!newQuestion) return;
 
     // 1) 질문 화면에 출력
-    springai.addUserQuestion(newQuestion, 'chatPanel');
+    springai.addUserQuestion(newQuestion, 'chatPanel'); // chatPanel, chatPanelId 연동 2. 이때 1함수가 실행. 그때 chatPanelId = 'chatPanel'
     // 2) 답변 자리 먼저 생성
     const answerId = springai.addAnswerPlaceHolder('chatPanel');
     // 3) 로딩 스피너 표시
@@ -77,7 +83,7 @@ function handleChatSubmit(event) {
         body: new URLSearchParams({
             question: newQuestion}) // @RequestParam("question")
     })
-    .then(response => response.text())
+    .then(response => response.text()) //  응답 객체의 body(ReadableStream)를 문자열로 읽는다 (Controller에서 String을 받지만, 응답객체 안에는 상태코드,헤더도 있으므로 그 중 본문인 text만 추출. 상태코드 및 헤더는 각각 .status, .header로 추출 가능)
     .then(answer => {
         // 5) 답변 화면에 출력
         document.getElementById(answerId).textContent = answer;
@@ -101,7 +107,7 @@ function handleChatSubmit(event) {
 // ============================================================================
 
 // ##### 사용자 질문을 보여줄 엘리먼트를 채팅 패널에 추가하는 함수 #####
-springai.addUserQuestion = function (question, chatPanelId) {
+springai.addUserQuestion = function (question, chatPanelId) { // chatPanel, chatPanelId 연동 1. springail.addUserQuestion에 이 함수가 저장됨. {}안 코드는 아직 실행X
   const html = `
     <div class="d-flex justify-content-end m-2">
       <table>
@@ -112,14 +118,14 @@ springai.addUserQuestion = function (question, chatPanelId) {
       </table>
     </div>
   `;
-  document.getElementById(chatPanelId).innerHTML += html;
+  document.getElementById(chatPanelId).innerHTML += html; // chatPanel과 chatPanelId가 연동되었으므로, 이때 HTML의 <div id="chatPanel">를 조작. chatPanel을 변수로 안 받아도 조작할 수 있다!
   springai.scrollToHeight(chatPanelId);
 };
 
 // ##### AI 답변을 위한 빈 공간 생성 (나중에 채울 예정) #####
 springai.addAnswerPlaceHolder = function (chatPanelId) {
-  //id-를 붙이는 이유: 숫자로 시작하면 CSS 선택자 문법 에러 날 수 있음
-  let uuid = "id-" + crypto.randomUUID();
+  //id-를 붙이는 이유: 숫자로 시작하면 CSS 선택자 문법 에러 날 수 있음 (ex: CSS에서 #550e8400 -> 문법에러)
+  let uuid = "id-" + crypto.randomUUID(); // crypto.randomUUID(): 브라우저가 제공하는 UUID(고유 식별자) 생성 함수. 호출할 때마다 절대 겹치지 않을 확률이 매우 높은 문자열을 하나 만들어줌
   let html = `
     <div class="d-flex justify-content-start border-bottom m-2">
       <table>
@@ -144,9 +150,13 @@ springai.scrollToHeight = function (chatPanelId) {
   //스크롤 이동을 0.1초간 딜레이 시킴
   setTimeout(() => {
     const chatPanelElement = document.getElementById(chatPanelId);
-    chatPanelElement.scrollTop = chatPanelElement.scrollHeight;
+    chatPanelElement.scrollTop = chatPanelElement.scrollHeight; // 자동으로 가능한 최대값으로 맞춰줌(scrollHeight이 scrollTop의 최대허용값보다 커도)
   }, 100);
 };
+/**
+    chatPanelElement.scrollHeight: 채팅창의 실제 전체 높이(화면에 안 보이는 위쪽까지 포함)
+    chatPanelElement.scrollTop: 현재 스크롤 바의 위치(맨 위: 0, 아래로 내려갈수록 숫자 커짐)
+*/
 
 // ##### 로딩 스피너 표시/숨김 #####
 springai.setSpinner = function(spinnerId, status) {
