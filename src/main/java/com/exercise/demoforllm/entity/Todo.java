@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Getter
 @Builder
+@Entity
 @EntityListeners(AuditingEntityListener.class)
 public class Todo {
 
@@ -50,7 +51,10 @@ public class Todo {
 
     @Column(nullable = false)
     @Builder.Default
-    private Boolean isRecurring = false;
+    private boolean isRecurring = false;
+
+    @Builder.Default
+    private int postponedCount = 0;
 
     @Enumerated(EnumType.STRING)
     @Column(length = 10)
