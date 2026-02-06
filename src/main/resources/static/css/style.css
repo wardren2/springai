@@ -158,3 +158,12 @@ input[type='submit']:hover {
 	opacity: 1;
 }
 
+/* Chat Panel */
+#chatPanel {
+    background: rgba(0,25,25,0);
+}
+/* TodoReact Panel */
+#todoReactPanel {
+    background: rgba(0,75,75,0);
+
+}

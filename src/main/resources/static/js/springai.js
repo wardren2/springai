@@ -20,6 +20,10 @@ springai로 묶어서 'springai(채팅/LLM) 관련 기능' 이라는 의미가 �
 
 // localStorage에서 대화 기록 불러오기
 const chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
+
+// localStorage에서 반응을 불러오기
+const todoReaction = JSON.parse(localStorage.getItem('todoReaction')) || [];
+
 // JS에서 ||은 앞에 있는 값이 '있으면' 그걸 그대로 반환
 // 없으면 뒤의 값을 반환 (새 객체 생성)
 // JSON.parse : 문자열(JSON)을 JS객체로 변환
@@ -28,6 +32,12 @@ const chatHistory = JSON.parse(localStorage.getItem('chatHistory')) || [];
 function addToHistory(question, answer){
     chatHistory.push({question, answer, timestamp: Date.now()});
     localStorage.setItem('chatHistory', JSON.stringify(chatHistory));
+}
+
+// 새로운 todo-반응 쌍을 localStorage에 추가
+function addToTodoHistory(todoIds, reaction) {
+    todoReaction.push({todoIds, reaction, timestamp: Date.now()});
+    localStorage.setItem('todoReaction', JSON.stringify(todoReaction));
 }
 
 // ============================================================================
@@ -40,6 +50,10 @@ window.addEventListener('DOMContentLoaded', () => {
         const answerId = springai.addAnswerPlaceHolder('chatPanel'); // 답변 자리 먼저 생성. 아직 내용이 없고 나중에 텍스트(answer)을 채울 것임
         document.getElementById(answerId).textContent = chat.answer; // 응답(answer)을 화면에 출력
     })
+    todoReaction.forEach(react => {
+        springai.addSystemMessage(react.reaction,'todoReactPanel')
+    })
+
 })
 // answerId : return uuid받았으므로 answerId = uuid
 // chat.answer : chatHistory의 각각을 chat으로 받았으므로, chatHistory의 .answer가 chat.answer가 되는 것

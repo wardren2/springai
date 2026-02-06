@@ -69,22 +69,24 @@ async function handleTodoSubmit(event) { //await을 쓰게되므로 async로 고
     id: Date.now()
   };
 
-  // AI 호출
-  const reaction = await springai.generateTodoReaction(newTodo);
-  console.log("AI reaction:", reaction);
-
   toDos.push(newTodoObj);                     // 입력된 내용을 배열에 저장
   paintTodo(newTodoObj);               // 입력된 내용을 화면에 그려주는 함수 호출
   saveTodos();                     // 로컬스토리지에 저장하는 함수 호출
 
-  // 받은 결과를 chatPanel에 출력
-  springai.addSystemMessage(reaction, 'chatPanel');
+  // AI 호출
+  const reaction = await springai.generateTodoReaction(newTodo);
+  console.log("AI reaction:", reaction);
 
+  // 받은 결과를 todoReactPanel에 출력
+  springai.addSystemMessage(reaction, 'todoReactPanel');
+
+  // 히스토리 localStorage에 저장
+  addToTodoHistory(newTodo,reaction);
 
 }
 
 // 응답만 chatPanel에 출력
-springai.addSystemMessage = function(message, chatPanelId){
+springai.addSystemMessage = function(message, todoReactPanelId){
     const html = `
         <div class="d-flex justify-content-start m-2 text-muted">
           <table>
@@ -95,8 +97,8 @@ springai.addSystemMessage = function(message, chatPanelId){
           </table>
         </div>
     `;
-    document.getElementById(chatPanelId).innerHTML += html;
-    springai.scrollToHeight(chatPanelId);
+    document.getElementById(todoReactPanelId).innerHTML += html;
+    springai.scrollToHeight(todoReactPanelId);
 }
 
 

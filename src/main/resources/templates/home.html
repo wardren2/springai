@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="css/style.css">
 
     <script src="/js/springai.js" defer></script>
-    <script src="js/todo.js" defer></script>
+    <script src="js/todo.js" defer></script> <!--todo.js가 springai.js의 springai 객체를 필요로 하기 때문에 두 번째에 위치-->
 
 </head>
 
@@ -26,9 +26,8 @@
             <span class="visually-hidden">Loading...</span>
         </div>
     </div>
-    <div id="chatPanel">
-
-    </div>
+    <div id="chatPanel"></div>
+    <div id="todoReactPanel"></div>
     <div id="typingPanel">
         <form id="chat-form">
             <input type="text" placeholder="Type here to chat with LLM" required>
