@@ -1,5 +1,8 @@
 package com.exercise.demoforllm.service;
 
+import com.exercise.demoforllm.entity.TodoCategory;
+import com.exercise.demoforllm.repository.TodoRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.messages.AssistantMessage;
@@ -11,6 +14,7 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.List;
 
 
@@ -20,12 +24,16 @@ import java.util.List;
 public class AiService {
 
     private final ChatModel chatModel;
+    private final TodoRepository todoRepository;
+
+    private final ObjectMapper objectMapper = new ObjectMapper(); // JSON문자열 -> Java객체로 변환하는 도구
+
 
     public String generateText(String question) {
 
         // 시스템 메시지 생성
         SystemMessage systemMessage = SystemMessage.builder()
-                .text("사용자 질문에 한국어로 답변을 해야 합니다.")
+                .text("사용자 질문에 답변하세요.")
                 .build();
         // 사용자 메시지 생성
         UserMessage userMessage = UserMessage.builder()
@@ -49,7 +57,10 @@ public class AiService {
         return answer;
     }
 
-    public String generateTodoReaction(String todo) {
+    public String generateTodoReactionAndSave(String todo) {
+
+        String categoryList = String.join(",",
+                Arrays.stream(TodoCategory.va))
 
         // 시스템 메시지 생성
         SystemMessage systemMessage = SystemMessage.builder()
