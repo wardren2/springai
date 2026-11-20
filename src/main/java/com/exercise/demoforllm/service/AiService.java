@@ -60,7 +60,9 @@ public class AiService {
     public String generateTodoReactionAndSave(String todo) {
 
         String categoryList = String.join(",",
-                Arrays.stream(TodoCategory.va))
+                Arrays.stream(TodoCategory.values())
+                        .map(TodoCategory::getDisplayName)
+                        .toList());
 
         // 시스템 메시지 생성
         SystemMessage systemMessage = SystemMessage.builder()

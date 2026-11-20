@@ -33,6 +33,14 @@ public class TodoController {
     @PostMapping("/create")
     public Todo createTodo(@RequestParam String title, @RequestParam String description, @RequestParam LocalDateTime dueDate, @RequestParam boolean isRecurring, @RequestParam Todo.Priority priority){
 
+        Todo todo = Todo.builder()
+                .title(title)
+                .description(description)
+                .dueDate(dueDate)
+                .isRecurring(isRecurring)
+                .priority(priority)
+                .build();
+
         return todoRepository.save(todo);
     }
 
