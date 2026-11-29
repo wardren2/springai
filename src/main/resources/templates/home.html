@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 
 <head>
     <meta charset="UTF-8"/>
@@ -11,31 +11,46 @@
 
     <script src="/js/springai.js" defer></script>
     <script src="js/todo.js" defer></script> <!--todo.js가 springai.js의 springai 객체를 필요로 하기 때문에 두 번째에 위치-->
-
 </head>
 
+<body>
 <main>
-    <form id="todo-form">
-        <input type="text" placeholder="Write a To do and Press Enter" required>
-        <button type="submit">Check-in</button>
-    </form>
-    <ul id="todo-list"></ul>
-
     <div id="headPanel">
-        <div id="spinner" class="spinner-border text-success d-none me-3" role="status">
+        <div id="spinner" class="spinner-border text-light d-none" role="status">
             <span class="visually-hidden">Loading...</span>
         </div>
     </div>
-    <div id="chatPanel"></div>
-    <div id="todoReactPanel"></div>
-    <div id="typingPanel">
-        <form id="chat-form">
-            <input type="text" placeholder="Type here to chat with LLM" required>
+
+    <!-- Todo Section -->
+    <div class="section-container">
+        <form id="todo-form">
+            <input type="text" placeholder="Write a To do and Press Enter" required>
+            <button type="submit">Check-in</button>
         </form>
+        <ul id="todo-list"></ul>
+    </div>
+
+    <!-- Todo Reaction Panel -->
+    <div class="section-container">
+        <div class="panel-header">
+            <span>Todo AI Reaction</span>
+        </div>
+        <div id="todoReactPanel"></div>
+    </div>
+
+    <!-- Chat Panel -->
+    <div class="section-container">
+        <div class="panel-header">
+            <span>Chat</span>
+        </div>
+        <div id="chatPanel"></div>
+        <div id="typingPanel">
+            <form id="chat-form">
+                <input type="text" placeholder="Type here to chat with LLM" required>
+            </form>
+        </div>
     </div>
 </main>
-
-
 </body>
 
 </html>
