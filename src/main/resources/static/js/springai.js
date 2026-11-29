@@ -207,4 +207,41 @@ springai.generateTodoReaction = async function(newTodo){
     }
 };
 
+// ============================================================================
+// 7. 전체삭제 기능
+// ============================================================================
+
+// 1) Todo AI 코멘트 전체삭제
+const clearTodoReactionBtn = document.getElementById("clear-todo-reaction-btn");
+if (clearTodoReactionBtn) {
+    clearTodoReactionBtn.addEventListener("click", () => {
+        // 배열을 비우고 localStorage에서 삭제
+        todoReaction.length = 0;
+        localStorage.removeItem('todoReaction');
+
+        // 화면에 표시된 내용 비우기
+        const todoReactPanel = document.getElementById('todoReactPanel');
+        if (todoReactPanel) {
+            todoReactPanel.innerHTML = '';
+        }
+    });
+}
+
+// 2) 채팅 대화 전체삭제
+const clearChatBtn = document.getElementById("clear-chat-btn");
+if (clearChatBtn) {
+    clearChatBtn.addEventListener("click", () => {
+        // 배열을 비우고 localStorage에서 삭제
+        chatHistory.length = 0;
+        localStorage.removeItem('chatHistory');
+
+        // 화면에 표시된 내용 비우기
+        const chatPanel = document.getElementById('chatPanel');
+        if (chatPanel) {
+            chatPanel.innerHTML = '';
+        }
+    });
+}
+
+
 

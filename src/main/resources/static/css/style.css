@@ -70,6 +70,25 @@ main {
 	color: rgba(255, 255, 255, 0.6);
 }
 
+.clear-btn {
+	background: none;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 4px;
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 0.7rem;
+	padding: 0.15rem 0.5rem;
+	cursor: pointer;
+	text-transform: none;
+	letter-spacing: 0.5px;
+	transition: all 0.2s;
+}
+
+.clear-btn:hover {
+	color: #ff6b6b;
+	border-color: rgba(255, 107, 107, 0.4);
+	background: rgba(255, 107, 107, 0.1);
+}
+
 /* Forms */
 #todo-form {
 	display: flex;
